@@ -1,0 +1,11 @@
+---
+creation_rules:
+  - path_regex: secrets\/dev\/.*\.enc(\.ya?ml)?$
+    encrypted_regex: "^(data|stringData)$"
+    pgp: >-
+      7337F2F115B1762186F14EC916BB4D7995F2759F
+  - path_regex: secrets\/int\/.*\.enc(\.ya?ml)?$
+    encrypted_regex: "^(data|stringData)$"
+    pgp: >-
+      CCD7FE30EE9D044D5138CB6FFB49E7988D12C34C
+...
