@@ -14,7 +14,7 @@ spec:
         app: spring-petclinic
     spec:
       containers:
-        - image: docker.io/library/mysql:8.0
+        - image: docker.io/library/mysql:5.7
           name: spring-petclinic-mysql-01
           imagePullPolicy: Always
           env:
