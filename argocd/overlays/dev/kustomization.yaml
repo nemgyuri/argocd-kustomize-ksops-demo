@@ -10,6 +10,11 @@ patches:
     name: haproxy-deployment
     kind: Deployment
 
+- path: patches/replace-mysql-image.yaml
+  target:
+    name: spring-petclinic
+    kind: Deployment
+
 - path: patches/set-replicas.yaml
   target:
     name: nginx-deployment
