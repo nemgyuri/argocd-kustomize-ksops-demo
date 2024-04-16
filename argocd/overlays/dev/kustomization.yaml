@@ -5,7 +5,7 @@ resources:
 - ../../base
 
 patches:
-- path: patches/replace-deployment-name.yaml
+- path: patches/replace-deployment-image.yaml
   target:
     name: haproxy-deployment
     kind: Deployment
@@ -14,6 +14,16 @@ patches:
   target:
     name: nginx-deployment
     kind: Deployment
+
+- path: patches/modify-volume-sizes.yaml
+  target:
+    name: nginx-data
+    kind: PersistentVolume
+
+- path: patches/modify-pvc.yaml
+  target:
+    name: nginx-pvc
+    kind: PersistentVolumeClaim
 
 generators:
 - secret-generators/dev-secret-generator.yaml
