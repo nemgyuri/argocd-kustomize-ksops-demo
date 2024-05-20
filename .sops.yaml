@@ -7,5 +7,5 @@ creation_rules:
   - path_regex: secrets\/int\/.*\.enc(\.ya?ml)?$
     encrypted_regex: "^(data|stringData)$"
     pgp: >-
-      CCD7FE30EE9D044D5138CB6FFB49E7988D12C34C
+      F2A305226D233CAB7AFAE760E6D6E576424D0455
 ...

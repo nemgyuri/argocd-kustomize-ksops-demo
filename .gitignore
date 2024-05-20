@@ -1,2 +1,3 @@
-ci.asc
+*.asc
+!demo*.asc
 .decrypted*
