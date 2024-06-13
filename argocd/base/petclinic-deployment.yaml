@@ -16,7 +16,6 @@ spec:
       containers:
         - image: docker.io/library/mysql:5.7
           name: spring-petclinic-mysql-01
-          imagePullPolicy: Always
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
@@ -46,9 +45,8 @@ spec:
             - mountPath: /var/lib/mysql
               name: mysql-data-mount
           workingDir: /
-        - image: docker.io/nemgyuri/petclinic-test:latest
+        - image: docker.io/nemgyuri/petclinic-test:v1.0
           name: spring-petclinic-app-01
-          imagePullPolicy: Always
           env:
             - name: MYSQL_URL
               valueFrom:
