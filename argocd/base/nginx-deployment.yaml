@@ -18,7 +18,7 @@ spec:
         - name: nginx
           envFrom:
             - configMapRef:
-                name: nginx-configmap-envvars-only
+                name: nginx-configmap
           image: registry.k8s.io/nginx-slim:0.8
           ports:
             - containerPort: 80
