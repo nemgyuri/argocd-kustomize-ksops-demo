@@ -164,7 +164,8 @@ If everything went fine, the connection status of the repo should be "Successful
 
 ![A successfully connected repository](media/argocd-connection-successful.png)
 
-  - Finally, we are going to create an application. \
+  - Finally, we are going to create an application. 
+
 An example is shown below on how to create an application and which values to specify. \
 In our example the sync policy was set to "Manual", but you can deviate from it if you want to. \
 As application name you can use anything, there aren't any restrictions. \
