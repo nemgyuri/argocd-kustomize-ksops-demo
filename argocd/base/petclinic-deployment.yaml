@@ -21,12 +21,12 @@ spec:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: petclinic-secret
+                  name: petclinic-secret-argocd
                   key: MYSQL_ROOT_PASSWORD
             - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: petclinic-secret
+                  name: petclinic-secret-argocd
                   key: MYSQL_PASSWORD
             - name: MYSQL_DATABASE
               valueFrom:
