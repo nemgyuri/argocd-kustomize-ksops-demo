@@ -137,7 +137,7 @@ Login to ArgoCD via `https://your-clusters-external-ip` using username admin and
 As ArgoCD needs a Git repository which it can sync the modifications from (and local Git repositories via `file:///` or other magic simply do not work), it's necessary to push this repository to a Git forge. Which one you choose is completely up to you. You can either set the repository to private after pushing it to the forge or leave it as a public one.
 
 ### Create project in ArgoCD, add your repository and create your "application"
-- Create project via ArgoCD GUI (Settings -> Project -> Create)
+- Create project via ArgoCD GUI (Settings -> Project -> New Project)
 
 ![Create new project](media/argocd-project.png)
 
@@ -155,7 +155,7 @@ You should consult the documentation of the particular Git forge which you are u
 [GitLab](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) \
 [Gitea](https://docs.gitea.com/development/api-usage#generating-and-listing-api-tokens)
 
-  - As next step, Navigate to Settings -> Repositories -> Connect repo. The image below shows an example of how to connect a Git repository (which you created in a previous step) to ArgoCD. \
+  - As next step, navigate to Settings -> Repositories -> Connect repo. The image below shows an example of how to connect a Git repository (which you created in a previous step) to ArgoCD. \
 As "password" you should use the personal access token obtained previously.
 
 ![Connect repository](media/argocd-connect-repo.png)
@@ -175,6 +175,8 @@ For "repository URL" you should input the URL pointing to your personal project 
 Revision should be kept as HEAD. \
 As "path" you can use the subpath which points to one of the overlays - in the example I've used "dev". \
 ArgoCD will automatically detect usable paths and you can choose from them via a dropdown.
+
+![Create new app in ArgoCD GUI](media/argocd-create-new-app.png)
 
 ![Application creation part one](media/argocd-application-part1.png)
 
