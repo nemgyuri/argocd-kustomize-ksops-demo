@@ -19,7 +19,7 @@ spec:
             - mountPath: /custom-tools
               name: custom-tools
         - name: import-gpg-key
-          image: argoproj/argocd:v2.11.0
+          image: quay.io/argoproj/argocd:v2.11.3
           command: ["gpg", "--import","/sops-gpg/ci.asc"]
           env:
             - name: GNUPGHOME
