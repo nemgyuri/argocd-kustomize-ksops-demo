@@ -143,8 +143,12 @@ As ArgoCD needs a Git repository which it can sync the modifications from (and l
 
 Give the project a distinctive name.
 
-- Configure project's properties as visible on the image below (Destinations, Cluster resource allow list, Namespace resource allow list) \
-You should click on "edit" for each item and then select "Add destination / Add resource" depending on the item type. The added destination/resource should default to the values shown on the image. Finally save the modifications via clicking on the "Save" button(s).
+- Configure project's properties as visible on the image below (Source repositories, Destinations, Cluster resource allow list, Namespace resource allow list) \
+You should click on "edit" for each item and then select "Add destination / Add resource" depending on the item type. \
+In case of everything but "Source repositories", the automatically added destination/resource should default to the values shown on the images. \
+Finally save the modifications via clicking on the "Save" button(s).
+
+![Project's source repo](media/argocd-project-1.png)
 
 ![Project settings](media/argocd-project-settings.png)
 
