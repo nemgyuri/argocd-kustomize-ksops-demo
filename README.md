@@ -75,8 +75,10 @@ After that it should work.
 I highly recommend to install the [signageos sops extension](https://marketplace.visualstudio.com/items?itemName=signageos.signageos-vscode-sops) to be able to edit/encrypt/decrypt SOPS-encrypted files in VS Code.
 
 ### Install and configure ArgoCD
-1. Install ArgoCD as described here: https://argo-cd.readthedocs.io/en/stable/getting_started/#1-install-argo-cd
-2. Create a secret in the ArgoCD namespace which contains the GPG key used for decrypting secrets.
+#### Install ArgoCD 
+Install ArgoCD as described in the official documentation: https://argo-cd.readthedocs.io/en/stable/getting_started/#1-install-argo-cd
+
+#### Create a secret in the ArgoCD namespace which contains the GPG key used for decrypting secrets.
 
 If you want to use the **Development** overlay for the demo, execute following command:
 ```
@@ -90,15 +92,15 @@ kubectl create secret generic sops-gpg \
 --namespace=argocd \
 --from-file=ci.asc=./demo-ci-int.asc
 ```
-- Apply the included ConfigMap patch for ArgoCD
+#### Apply the included ConfigMap patch for ArgoCD
 ```
 kubectl apply -f argocd-cm-patch.yaml
 ```
-- Apply the Ingress resource for ArgoCD
+#### Apply the Ingress resource for ArgoCD
 ```
 kubectl apply -f argocd-ingress.yml
 ```
-- Check the running ArgoCD version
+#### Check the running ArgoCD version
 ```
 kubectl get deployments -n argocd argocd-server -oyaml | yq '.spec.template.spec.containers[0].image'
 ```
@@ -107,11 +109,11 @@ kubectl get deployments -n argocd argocd-server -oyaml | yq '.spec.template.spec
 ```
 kubectl patch deployment -n argocd argocd-repo-server --patch-file ./argocd-repo-server-patch.yaml
 ```
-- Restart components
+#### Restart components
 ```
 kubectl rollout restart deployment -n argocd argocd-repo-server argocd-server
 ```
-- Check if ArgoCD works 
+#### Check if ArgoCD works 
 
 Obtain initial admin secret.\
 If you have ArgoCD CLI tool installed: 
@@ -137,29 +139,31 @@ Login to ArgoCD via `https://your-clusters-external-ip` using username admin and
 As ArgoCD needs a Git repository which it can sync the modifications from (and local Git repositories via `file:///` or other magic simply do not work), it's necessary to push this repository to a Git forge. Which one you choose is completely up to you. You can either set the repository to private after pushing it to the forge or leave it as a public one.
 
 ### Create project in ArgoCD, add your repository and create your "application"
-- Create project via ArgoCD GUI (Settings -> Project -> New Project)
+#### Create project via ArgoCD GUI
+Navigate to Settings -> Project -> New Project, give the project a distinctive name and (optionally) some description. Click on "Create" if you are finished.
 
 ![Create new project](media/argocd-project.png)
 
-Give the project a distinctive name.
 
-- Configure project's properties as visible on the image below (Source repositories, Destinations, Cluster resource allow list, Namespace resource allow list) \
+#### Configure project's properties 
+The image below shows an example configuration for a project. You should configure the following properties: Source repositories, Destinations, Cluster resource allow list, Namespace resource allow list \
 You should click on "edit" for each item and then select "Add destination / Add resource" depending on the item type. \
 In case of everything but "Source repositories", the automatically added destination/resource should default to the values shown on the images. \
-Finally save the modifications via clicking on the "Save" button(s).
+In "Source repositories" the repository URL which ArgoCD will synchronize the status from should be input - in our case it's the project's URL which was created in one of the previous steps. \
+When you are finished, save the modifications via clicking on the "Save" button(s).
 
 ![Project's source repo](media/argocd-project-1.png)
 
 ![Project settings](media/argocd-project-settings.png)
 
-- Connect your repository to ArgoCD
-  - Firstly you should create a personal access token for your own Git repo. This token will be used later for connecting the repository to ArgoCD. \
+#### Connect your repository to ArgoCD
+1. Firstly you should create a personal access token for your own Git repo. This token will be used later for connecting the repository to ArgoCD. \
 You should consult the documentation of the particular Git forge which you are using on how to create such a token. \
 [GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) \
 [GitLab](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) \
 [Gitea](https://docs.gitea.com/development/api-usage#generating-and-listing-api-tokens)
 
-  - As next step, navigate to Settings -> Repositories -> Connect repo. The image below shows an example of how to connect a Git repository (which you created in a previous step) to ArgoCD. \
+2. As next step, navigate to Settings -> Repositories -> Connect repo. The image below shows an example of how to connect a Git repository (which you created in a previous step) to ArgoCD. \
 As "password" you should use the personal access token obtained previously.
 
 ![Connect repository](media/argocd-connect-repo.png)
@@ -168,7 +172,7 @@ If everything went fine, the connection status of the repo should be "Successful
 
 ![A successfully connected repository](media/argocd-connection-successful.png)
 
-  - Finally, we are going to create an application. 
+3. Finally, we are going to create an application and initiate a manual sync. 
 
 An example is shown below on how to create an application and which values to specify. \
 In our example the sync policy was set to "Manual", but you can deviate from it if you want to. \
