@@ -112,6 +112,7 @@ kubectl patch deployment -n argocd argocd-repo-server --patch-file ./argocd-repo
 #### Restart components
 ```
 kubectl rollout restart deployment -n argocd argocd-repo-server argocd-server
+kubectl rollout restart sts -n argocd argocd-application-controller
 ```
 #### Check if ArgoCD works 
 
