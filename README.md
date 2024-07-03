@@ -45,7 +45,7 @@ curl -sLO https://github.com/mikefarah/yq/releases/download/v4.43.1/yq_linux_amd
 sudo install -m 755 yq_linux_amd64 /usr/local/bin/yq
 ```
 
-When using Windows, download place the aforementioned binaries onto a directory which resides in your `$PATH`. 
+When using Windows, download the Windows versions of the aforementioned binaries to a directory which resides in your `$PATH`.
 
 ### Import demo keys to your local GPG keyring
 For **demonstration purposes**, two GPG keys are included with this project. They can be used for trying out this demo. \
