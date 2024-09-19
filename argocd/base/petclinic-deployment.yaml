@@ -14,7 +14,7 @@ spec:
         app: spring-petclinic
     spec:
       containers:
-        - image: docker.io/library/mysql:5.7
+        - image: lscr.io/linuxserver/mariadb:latest
           name: spring-petclinic-mysql-01
           env:
             - name: MYSQL_ROOT_PASSWORD
@@ -38,7 +38,7 @@ spec:
                   name: petclinic-configmap
                   key: MYSQL_USER
           volumeMounts:
-            - mountPath: /docker-entrypoint-initdb.d/user.sql
+            - mountPath: /config/initdb.d/user.sql
               name: user-sql-mount
               readOnly: true
               subPath: user.sql
