@@ -36,8 +36,8 @@ install GPG with your package manager of choice
 - Kustomize
 ```
 curl -sLo kustomize-binary.tgz "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.4.1/kustomize_v5.4.1_linux_amd64.tar.gz"
-tar -xvzf kustomize-binary.tgz -C /usr/bin 
-chmod a+x /usr/bin/kustomize
+sudo tar -xvzf kustomize-binary.tgz -C /usr/bin 
+sudo chmod a+x /usr/bin/kustomize
 ```
 - YQ
 ```
