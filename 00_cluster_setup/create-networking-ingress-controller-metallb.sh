@@ -1,17 +1,8 @@
 #!/usr/bin/env bash
 
-# Define network fabric to deploy
-# Valid values are flannel and calico.
-export NETWORK_FABRIC="calico"
+# As Flannel is practically deprecated in favor of Calico/Tigera, 
+# I'll hereby remove it from the script as well.
 
-# Check if the variable has a valid value, otherwise exit
-if [[ ${NETWORK_FABRIC} != "flannel" && ${NETWORK_FABRIC} != "calico" ]]; then
-echo "Valid values are 'flannel' or 'calico'! \
-You set ${NETWORK_FABRIC} as value which is invalid."
-exit 1
-fi
-
-if [[ "${NETWORK_FABRIC}" == "calico" ]]; then
 # Creating Calico and Tigera with custom pod address range
 kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.1/manifests/tigera-operator.yaml
 curl -sL https://raw.githubusercontent.com/projectcalico/calico/v3.28.1/manifests/custom-resources.yaml -O
@@ -19,13 +10,6 @@ sed -i.bak 's,192.168.0.0/16,10.244.0.0/16,g' ./custom-resources.yaml
 kubectl apply -f ./custom-resources.yaml && rm ./custom-resources.yaml*
 echo 'Waiting 240 seconds to ensure Calico was started.'
 sleep 240
-
-elif [[ "${NETWORK_FABRIC}" == "flannel" ]]; then
-# Flannel
-kubectl apply -f https://github.com/flannel-io/flannel/releases/download/v0.22.2/kube-flannel.yml
-echo 'Waiting 120 seconds to ensure Flannel was started.'
-sleep 120
-fi
 
 # Deploy MetalLB
 kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.14/config/manifests/metallb-native.yaml
